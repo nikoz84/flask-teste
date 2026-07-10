@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template
 from database import connect_to_mysql, getAllUsers, getUserByID, createUser, updateUser, deleteUser
 
 app = Flask(__name__)
@@ -59,6 +59,26 @@ def remove_user(id):
         return jsonify({"status": "error", "message": "Usuário não encontrado"}), 404
 
     return jsonify({"status": "ok", "message": "Usuário removido com sucesso"})
+
+
+@app.route("/template")
+def home():
+    # Simulated data (normally this would come from your MySQL database)
+    current_logged_in_user = "Miguel"
+    
+    users_list = [
+        {"nome": "Miguel", "email": "miguel@gmail.com"},
+        {"nome": "Niko", "email": "niko@gmail.com"}
+    ]
+    
+    # render_template looks automatically inside the 'templates' folder
+    return render_template(
+        "index.html", 
+        user_name=current_logged_in_user, 
+        team_members=users_list
+    )
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)

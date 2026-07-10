@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Users List{% endblock %}
+
+{% block content %}
+    <h1>Welcome, {{ user_name }}!</h1>
+    <p>Here is the current team roster:</p>
+
+    <ul>
+        {% for user in team_members %}
+            <li><strong>{{ user.nome }}</strong> ({{ user.email }})</li>
+        {% else %}
+            <li>No users found.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
