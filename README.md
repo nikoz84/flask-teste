@@ -14,3 +14,8 @@ Como iniciar um projeto Python com UV como mantenedor de pacotes
 ## Rodar o projeto com atualização
 
 `uv run flask --app main:app run --debug`
+
+
+### teste
+
+aqui é um projeto fake
