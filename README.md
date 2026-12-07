@@ -18,4 +18,5 @@ Como iniciar um projeto Python com UV como mantenedor de pacotes
 
 ### teste
 
-aqui é um projeto fake
+aqui é um projeto de teste
+teste diferente
